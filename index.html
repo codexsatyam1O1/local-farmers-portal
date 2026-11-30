@@ -4,7 +4,6 @@
     <title>Local Farmers Support Portal</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header>
@@ -13,110 +12,112 @@
 </header>
 
 <nav>
-    <a href="#home">Home</a>
-    <a href="#products">Products</a>
-    <a href="#add">Add Product</a>
-    <a href="#about">About</a>
+    <a href="#home" onclick="showPortal()">Home</a>
+    <a href="#products" onclick="showPortal()">Products</a>
+    <a href="#add" onclick="showPortal()">Add Product</a>
+    <a href="#about" onclick="showPortal()">About</a>
+    <button type="button" id="loginNavBtn" onclick="openLogin()">Login</button>
 </nav>
 
 <div class="main">
 
-    <div class="box" id="home">
-        <h2>Welcome</h2>
-        <p>
-            This website helps small farmers sell their fruits
-            and vegetables to nearby customers. Customers can
-            check products, prices and availability.
-        </p>
+    <div id="portalView">
+        <div class="box" id="home">
+            <h2>Welcome</h2>
+            <p>
+                This website helps small farmers sell fresh fruits and
+                vegetables directly to nearby customers.
+            </p>
+        </div>
+
+        <h2 id="products">Available Products</h2>
+        <input type="text" id="search" placeholder="Search product name">
+        <button type="button" onclick="searchProduct()">Search</button>
+        <button type="button" onclick="showAll()">Show All</button>
+
+        <div class="products" id="productList">
+            <div class="card" data-name="tomato">
+                <h3>Tomato</h3>
+                <p>Farmer: Ramesh Kumar</p>
+                <p>Quantity: 20 kg</p>
+                <p>Price: Rs. 30/kg</p>
+                <p>Location: Jalandhar</p>
+                <p>Rating: 4.5/5</p>
+                <p>Verified Farmer</p>
+                <button type="button" onclick="requestItem('Tomato')">Request Product</button>
+            </div>
+
+            <div class="card" data-name="potato">
+                <h3>Potato</h3>
+                <p>Farmer: Suresh Singh</p>
+                <p>Quantity: 50 kg</p>
+                <p>Price: Rs. 25/kg</p>
+                <p>Location: Phagwara</p>
+                <p>Rating: 4.2/5</p>
+                <p>Verified Farmer</p>
+                <button type="button" onclick="requestItem('Potato')">Request Product</button>
+            </div>
+
+            <div class="card" data-name="onion">
+                <h3>Onion</h3>
+                <p>Farmer: Amanpreet</p>
+                <p>Quantity: 15 kg</p>
+                <p>Price: Rs. 35/kg</p>
+                <p>Location: Nakodar</p>
+                <p>Rating: 4/5</p>
+                <p>Not Verified</p>
+                <button type="button" onclick="requestItem('Onion')">Request Product</button>
+            </div>
+        </div>
+
+        <div class="box" id="add">
+            <h2>Add Your Product</h2>
+            <form id="productForm">
+                <input type="text" id="farmer" placeholder="Farmer Name" required>
+                <input type="text" id="product" placeholder="Product Name" required>
+                <input type="number" id="quantity" placeholder="Quantity in kg" required>
+                <input type="number" id="price" placeholder="Price per kg" required>
+                <input type="text" id="location" placeholder="Location" required>
+                <button type="submit">Add Product</button>
+            </form>
+        </div>
+
+        <div class="box" id="about">
+            <h2>About Our Project</h2>
+            <p>
+                Local Farmers Support Portal is a CSE 326 project to help
+                local farmers connect with nearby buyers.
+            </p>
+        </div>
     </div>
 
-    <h2 id="products">Available Products</h2>
+    <div class="login-container" id="loginBox">
+        <h2>Farmers Portal</h2>
+        <p id="authTitle">Welcome Back!</p>
 
-    <input type="text" id="search"
-        placeholder="Search product name">
-
-    <button onclick="searchProduct()">Search</button>
-    <button onclick="showAll()">Show All</button>
-
-    <div class="products" id="productList">
-
-        <div class="card" data-name="tomato">
-            <h3>Tomato</h3>
-            <p>Farmer: Ramesh Kumar</p>
-            <p>Quantity: 20 kg</p>
-            <p>Price: Rs. 30/kg</p>
-            <p>Location: Jalandhar</p>
-            <p>Rating: 4.5/5</p>
-            <p>Verified Farmer</p>
-            <button onclick="requestItem('Tomato')">
-                Request Product
-            </button>
-        </div>
-
-        <div class="card" data-name="potato">
-            <h3>Potato</h3>
-            <p>Farmer: Suresh Singh</p>
-            <p>Quantity: 50 kg</p>
-            <p>Price: Rs. 25/kg</p>
-            <p>Location: Phagwara</p>
-            <p>Rating: 4.2/5</p>
-            <p>Verified Farmer</p>
-            <button onclick="requestItem('Potato')">
-                Request Product
-            </button>
-        </div>
-
-        <div class="card" data-name="onion">
-            <h3>Onion</h3>
-            <p>Farmer: Amanpreet</p>
-            <p>Quantity: 15 kg</p>
-            <p>Price: Rs. 35/kg</p>
-            <p>Location: Nakodar</p>
-            <p>Rating: 4/5</p>
-            <p>Not Verified</p>
-            <button onclick="requestItem('Onion')">
-                Request Product
-            </button>
-        </div>
-
-    </div>
-
-    <div class="box" id="add">
-        <h2>Add Your Product</h2>
-
-        <form id="productForm">
-            <input type="text" id="farmer"
-                placeholder="Farmer Name" required>
-
-            <input type="text" id="product"
-                placeholder="Product Name" required>
-
-            <input type="number" id="quantity"
-                placeholder="Quantity in kg" required>
-
-            <input type="number" id="price"
-                placeholder="Price per kg" required>
-
-            <input type="text" id="location"
-                placeholder="Location" required>
-
-            <button type="submit">Add Product</button>
+        <form id="loginForm" onsubmit="login(event)">
+            <input type="email" id="email" placeholder="Enter Email" required>
+            <input type="password" id="password" placeholder="Enter Password" required>
+            <button type="submit">Login</button>
         </form>
-    </div>
 
-    <div class="box" id="about">
-        <h2>About Our Project</h2>
-        <p>
-            Local Farmers Support Portal is a CSE 326 project.
-            Its aim is to help small farmers connect with local
-            customers and make their products easy to find.
-        </p>
+        <form id="registerForm" onsubmit="registerUser(event)" style="display: none;">
+            <input type="text" id="regName" placeholder="Enter Name" required>
+            <input type="email" id="regEmail" placeholder="Enter Email" required>
+            <input type="password" id="regPass" placeholder="Create Password" required>
+            <select id="regRole">
+                <option value="Customer">Customer</option>
+                <option value="Farmer">Farmer</option>
+            </select>
+            <button type="submit">Create Account</button>
+        </form>
 
         <p>
-            Main Features: Farmer Profiles, Product Listings,
-            Price, Quantity, Search, Location, Ratings and
-            Product Requests.
+            <a href="#" onclick="toggleForm(); return false;" id="toggleText">Create Account</a>
         </p>
+        <p id="message"></p>
+        <p><small>Demo: ramesh@farm.com / 1234</small></p>
+        <button type="button" onclick="showPortal()">Back</button>
     </div>
 
 </div>
